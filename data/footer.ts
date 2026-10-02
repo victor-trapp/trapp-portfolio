@@ -1,54 +1,50 @@
-import {
-  RxDiscordLogo,
-  RxGithubLogo,
-  RxInstagramLogo,
-  RxLinkedinLogo,
-} from "react-icons/rx";
+import type { IconType } from "react-icons";
+import { RxDiscordLogo, RxEnvelopeClosed, RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
 
-export const FOOTER_DATA = [
+type FooterLink = {
+  name: string;
+  icon: IconType | null;
+  link: string;
+};
+
+export const FOOTER_DATA: ReadonlyArray<{
+  title: string;
+  data: readonly FooterLink[];
+}> = [
   {
-    title: "Community",
+    title: "Code",
     data: [
       {
-        name: "GitHub",
+        name: "antunes-lab",
         icon: RxGithubLogo,
         link: "https://github.com/victor-trapp/antunes-lab",
       },
       {
-        name: "Discord",
-        icon: RxDiscordLogo,
-        link: "https://discord.com/users/trapp7778",
+        name: "This site",
+        icon: RxGithubLogo,
+        link: "https://github.com/victor-trapp/trapp-portfolio",
       },
     ],
   },
   {
-    title: "Social Media",
+    title: "Elsewhere",
     data: [
       {
-        name: "Instagram",
-        icon: RxInstagramLogo,
-        link: "https://www.instagram.com/victorantuness_",
-      },
-      {
-        name: "Linkedin",
+        name: "LinkedIn",
         icon: RxLinkedinLogo,
         link: "https://www.linkedin.com/in/victor-antunes-3267a1241",
       },
+      { name: "Discord", icon: RxDiscordLogo, link: "https://discord.com/users/trapp7778" },
     ],
   },
   {
-    title: "About",
+    title: "Contact",
     data: [
       {
-        name: "Learning about me",
-        icon: null,
-        link: "https://github.com/victor-trapp/antunes-lab",
-      },
-      {
-        name: "Contact Me",
-        icon: null,
+        name: "victorsysadm@gmail.com",
+        icon: RxEnvelopeClosed,
         link: "mailto:victorsysadm@gmail.com",
       },
     ],
   },
-] as const;
+];

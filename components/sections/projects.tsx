@@ -1,37 +1,42 @@
-import { ProjectCard } from "@/components/ui/project-card";
+import { FlagshipProject, ManifestRow } from "@/components/ui/project-card";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { PROJECTS } from "@/data";
-import type { ProjectItem } from "@/data/projects";
 
 export const Projects = () => {
+  const flagship = PROJECTS.find((project) => project.featured);
+  const manifest = PROJECTS.filter((project) => project !== flagship);
+
   return (
     <section
       id="projects"
-      className="relative flex flex-col items-center justify-center pt-10 pb-28"
+      className="relative mx-auto w-full max-w-6xl px-6 pb-24 pt-8 md:pb-32 md:pt-12"
     >
-      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-12">
-        My Projects
-      </h1>
+      <SectionHeading index="03" label="Mission log" title="Things I've built">
+        <p>
+          These all live in antunes-lab. Each one started because I wanted to know how a specific
+          piece behaves once you actually run it, rather than how the docs say it behaves.
+        </p>
+      </SectionHeading>
 
-      <div className="w-full max-w-5xl px-6">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {PROJECTS.map((project) => {
-            const p = project as ProjectItem;
-            return (
-              <ProjectCard
-                key={p.title}
-                title={p.title}
-                description={p.description}
-                link={p.link}
-                ctaLabel={p.ctaLabel}
-                secondaryLabel={p.secondaryLabel}
-                secondaryLink={p.secondaryLink}
-                hidePrimaryCta={p.hidePrimaryCta}
-                tags={p.tags}
-                status={p.status}
-              />
-            );
-          })}
+      {flagship && (
+        <Reveal className="mt-12">
+          <FlagshipProject {...flagship} />
+        </Reveal>
+      )}
+
+      <div className="mt-14">
+        <div className="telemetry hidden grid-cols-[4rem_1fr_13rem] gap-x-8 border-b border-edge/60 px-4 pb-3 text-[0.65rem] md:grid">
+          <span>msn</span>
+          <span>payload</span>
+          <span className="text-right">status</span>
         </div>
+
+        {manifest.map((project, index) => (
+          <Reveal key={project.slug} delay={index * 0.04}>
+            <ManifestRow {...project} index={index + 2} />
+          </Reveal>
+        ))}
       </div>
     </section>
   );

@@ -1,0 +1,72 @@
+`trapp-os` is my Kairos image. Ubuntu-based Kairos, k3s, a boot menu, a login
+banner and one node’s configuration, built into an ISO. Boot it on an empty VM and
+a control plane installs itself.
+
+## The point
+
+I’m used to changing Linux boxes after they’re running. SSH in, edit the file,
+restart the service. Image-based nodes don’t work like that, and I wanted to know
+what that actually feels like end to end, from building the install media to a node
+turning up in `kubectl get nodes`.
+
+Kairos does the heavy lifting. It’s the OS and the installer. My part is the
+configuration, the build script and the customisations.
+
+## What’s in it
+
+AuroraBoot builds it, pinned to Kairos v3.6.0 with k3s v1.33.5 on Ubuntu 24.04.
+
+```text
+experiments/kairos/
+├── build.sh
+├── image/
+│   ├── boot-menu.cfg
+│   └── login-banner.sh
+├── nodes/
+│   └── control-plane.yaml
+└── artifacts/
+```
+
+`image/` holds the shared branding. `nodes/` is per-machine: hostname, Kubernetes
+role. The build script drops each file wherever the installer expects to find it.
+
+Keeping them apart means I can change what a node is without touching the banner
+that every machine gets.
+
+## Getting it to install itself
+
+The control-plane image installs unattended, which puts all the weight on boot
+order. If the VM keeps booting the ISO after installation, the installer runs
+again. And again.
+
+Disk first fixes it. An empty VM has nothing on disk to boot, so the firmware falls
+back to the media; once there’s an install on disk, it boots that instead.
+
+<Callout tone="warning">
+  The unattended installer will wipe the target disk. This image is written for one specific lab VM.
+  Pointing it at another machine without reading the node config first is how you lose something.
+</Callout>
+
+There’s also a manual entry in the boot menu for a live session. When an install
+didn’t start and I couldn’t see why, `/proc/cmdline` is what told me which boot
+options had actually been used.
+
+## Then I rebooted it
+
+The install finishing is not the test. On Kairos v3.7.2 I got installs that
+completed cleanly and then came back wrong: hostname not what I set, k3s not
+starting, persistent storage missing. The build pins v3.6.0 because of those runs.
+
+So reboot became part of the experiment rather than the thing I did at the end.
+Does the node still know who it is, is k3s up, is the data still there.
+
+## You can’t fix the image from inside the node
+
+The banner, the boot menu and the node configuration all arrive through the
+installation image. Editing the source files does nothing to a VM that is already
+running. To see a change, I rebuild the ISO and reinstall the test node.
+
+That’s the whole shift. On a normal server the running system is the thing you
+edit. Here the running system is output, and the image is the thing you edit. It
+also forces you to decide up front what is allowed to survive a reinstall, because
+everything else goes.

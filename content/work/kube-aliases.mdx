@@ -1,0 +1,72 @@
+I check Linux services with `systemctl` and `journalctl` without thinking about it.
+So while I was getting used to `kubectl`, I wrapped one in the other and pointed
+the muscle memory at a cluster.
+
+It works. Using it is what convinced me not to.
+
+## How it works
+
+A target with a `/` in it is read as `namespace/workload` and routed to `kubectl`.
+Anything else falls through to the real command.
+
+```bash
+journalctl -u mender/mender-gui
+# Runs: kubectl -n mender logs deploy/mender-gui --tail=200
+
+systemctl status sshd
+# Uses the normal systemctl command
+```
+
+They’re Bash functions, so they have to be sourced:
+
+```bash
+source experiments/kube-aliases.sh
+```
+
+The mappings cover reading logs, describing a Deployment, restarting its pods and
+changing the replica count.
+
+<Callout tone="warning">
+  These override `systemctl` and `journalctl` in whatever shell you source them into. It stays a lab
+  experiment. It does not go anywhere near my shell config.
+</Callout>
+
+## Where it falls apart
+
+**`start` invents a replica count.** `stop` scales to zero and `start` scales to
+one. If the Deployment was running three replicas before I stopped it, starting it
+gives me one back and says nothing about the two that went missing.
+
+**Everything is assumed to be a Deployment.** DaemonSets and StatefulSets fail, and
+they fail with “not found”, which reads as “your workload isn’t there” when it
+actually means “you asked for the wrong kind of object”. That is a bad error to
+hand to someone who is already lost.
+
+**It follows whatever context `kubectl` is on.** There is no cluster selection
+anywhere in it. A command that changes a workload goes wherever the current context
+points, which is precisely the wrong property for a command that changes a
+workload.
+
+## The names match, the work doesn’t
+
+Restarting a systemd unit stops a process and starts it again. `kubectl rollout
+restart` replaces every pod in the Deployment, with a controller doing it gradually
+underneath you. Both are spelled “restart”. They are not the same event and they do
+not fail the same way.
+
+Logs are the same story. `journalctl -u sshd` is one service on one box.
+`logs deploy/...` is picking one pod out of however many are running, and the
+interesting one is frequently a pod that has already died.
+
+Translating the command name removes none of that. It hides it, which is worse than
+not helping at all.
+
+## Why I stopped
+
+Making it good would mean handling workload types, remembering replica counts and
+being explicit about which cluster I’m on. At which point I’ve written a worse
+`k9s` in Bash.
+
+I would rather have the real `kubectl` vocabulary in my head, and reach for `k9s`
+when I want something friendlier. The script stays in `experiments/` as a record of
+what I tried and why it didn’t survive.

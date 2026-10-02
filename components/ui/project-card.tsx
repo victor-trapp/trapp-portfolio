@@ -1,107 +1,93 @@
-import { HiArrowUpRight } from "react-icons/hi2";
 import Link from "next/link";
+import { HiArrowUpRight } from "react-icons/hi2";
 
-type ProjectCardProps = {
-  title: string;
-  description: string;
-  link: string;
-  ctaLabel?: string;
-  secondaryLabel?: string;
-  secondaryLink?: string;
-  hidePrimaryCta?: boolean;
-  tags?: string[];
-  status?: "Live" | "In Progress" | "Coming Soon";
-};
+import { LabOrbit } from "@/components/ui/lab-orbit";
+import { StatusSignal } from "@/components/ui/status-signal";
+import type { ProjectItem } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
-const statusStyles = {
-  Live: "border-emerald-400/30 bg-emerald-500/15 text-emerald-300",
-  "In Progress": "border-yellow-400/30 bg-yellow-500/15 text-yellow-300",
-  "Coming Soon": "border-purple-400/30 bg-purple-500/15 text-purple-300",
-};
+const linkClass =
+  "inline-flex items-center gap-1 font-mono text-step--1 text-ink-muted transition-colors hover:text-ion";
 
-export const ProjectCard = ({
-  title,
-  description,
-  link,
-  ctaLabel = "View Project",
-  secondaryLabel,
-  secondaryLink,
-  hidePrimaryCta = false,
-  tags = [],
-  status,
-}: ProjectCardProps) => {
-  const isPrimaryExternal = link.startsWith("http");
-  const isSecondaryExternal = secondaryLink?.startsWith("http");
+const ProjectLinks = ({ slug, repo, hasCaseStudy }: ProjectItem) => (
+  <div className="flex items-center gap-x-5 whitespace-nowrap">
+    {hasCaseStudy && (
+      <Link href={`/work/${slug}`} className={linkClass}>
+        write-up
+        <HiArrowUpRight className="h-3.5 w-3.5" />
+      </Link>
+    )}
+    <Link href={repo} target="_blank" rel="noreferrer noopener" className={linkClass}>
+      source
+      <HiArrowUpRight className="h-3.5 w-3.5" />
+    </Link>
+  </div>
+);
 
-  return (
-    <div className="group relative flex h-full min-h-[320px] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0616]/70 p-6 shadow-[0_18px_50px_rgba(6,2,18,0.45)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-1">
-      {/* Hover glow effects */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-20 right-4 h-40 w-40 rounded-full bg-purple-500/15 blur-3xl opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-        <div className="absolute -bottom-20 left-4 h-40 w-40 rounded-full bg-cyan-500/10 blur-3xl opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-purple-500/10 to-transparent" />
+/** Tags read as a spec line, not a row of pills. */
+const TagLine = ({ tags, className }: { tags: readonly string[]; className?: string }) => (
+  <p
+    className={cn("font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-faint", className)}
+  >
+    {tags.join(" / ")}
+  </p>
+);
+
+/** The lead project: a wide panel with the lab drawn as a star system. */
+export const FlagshipProject = (project: ProjectItem) => (
+  <article className="hud relative grid overflow-hidden border border-edge/60 bg-surface/40 lg:grid-cols-[1.1fr_1fr]">
+    <div className="relative flex flex-col p-7 sm:p-10">
+      <div className="flex items-center justify-between gap-4">
+        <span className="telemetry">
+          <span className="text-ion">MSN-01</span> · flagship
+        </span>
+        <StatusSignal status={project.status} />
       </div>
 
-      <div className="relative flex h-full flex-col">
-        {/* Top row: accent bar + status badge */}
-        <div className="mb-4 flex items-center justify-between">
-          <div className="h-[2px] w-12 bg-gradient-to-r from-purple-400/80 to-cyan-400/70" />
-          {status && (
-            <span
-              className={`rounded-full border px-3 py-0.5 text-xs font-medium ${statusStyles[status]}`}
-            >
-              {status}
-            </span>
-          )}
-        </div>
+      <h3 className="mt-8 font-mono text-step-3 font-semibold tracking-tight text-ink">
+        {project.title}
+      </h3>
+      <p className="mt-4 max-w-[48ch] text-ink-muted">{project.description}</p>
 
-        <h2 className="text-2xl font-semibold text-white">{title}</h2>
-        <p className="mt-3 text-sm leading-relaxed text-gray-300">
-          {description}
-        </p>
+      <TagLine tags={project.tags} className="mt-6" />
 
-        {/* Tech tags */}
-        {tags.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-gray-300"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Action buttons */}
-        {(!hidePrimaryCta || secondaryLink) && (
-          <div className="mt-auto flex flex-wrap items-center gap-4 pt-6 text-sm font-medium text-purple-200">
-            {!hidePrimaryCta && (
-              <Link
-                href={link}
-                target={isPrimaryExternal ? "_blank" : undefined}
-                rel={isPrimaryExternal ? "noreferrer noopener" : undefined}
-                className="hover:text-purple-100 transition-colors"
-              >
-                {ctaLabel}
-                <HiArrowUpRight className="ml-1 inline-block h-4 w-4 translate-y-[1px] text-purple-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            )}
-            {secondaryLink && (
-              <Link
-                href={secondaryLink}
-                target={isSecondaryExternal ? "_blank" : undefined}
-                rel={isSecondaryExternal ? "noreferrer noopener" : undefined}
-                className="text-purple-300 hover:text-purple-200 transition-colors"
-              >
-                {secondaryLabel ?? "Source Code"}
-                <HiArrowUpRight className="ml-1 inline-block h-4 w-4 translate-y-[1px]" />
-              </Link>
-            )}
-          </div>
-        )}
+      <div className="mt-auto pt-10">
+        <ProjectLinks {...project} />
       </div>
     </div>
-  );
-};
+
+    <div className="relative flex items-center justify-center border-t border-edge/60 p-6 lg:border-l lg:border-t-0">
+      <div aria-hidden className="grid-texture absolute inset-0" />
+      <LabOrbit className="relative w-full max-w-[380px]" />
+      <p className="telemetry absolute bottom-4 right-5 text-[0.65rem]">9 bodies · 1 host</p>
+    </div>
+  </article>
+);
+
+/** Every other project: one line in the mission manifest. */
+export const ManifestRow = ({ index, ...project }: ProjectItem & { index: number }) => (
+  <article className="group relative grid grid-cols-1 gap-x-8 gap-y-3 border-b border-edge/60 py-7 transition-colors duration-300 hover:bg-surface/40 md:grid-cols-[4rem_1fr_13rem] md:px-4">
+    {/* Scan line: an accent that sweeps in along the top edge on hover. */}
+    <span
+      aria-hidden
+      className="absolute inset-x-0 top-[-1px] h-px origin-left scale-x-0 bg-gradient-to-r from-ion via-ion/60 to-transparent transition-transform duration-500 ease-out-soft group-hover:scale-x-100"
+    />
+
+    <span className="telemetry pt-1 transition-colors group-hover:text-ion">
+      {String(index).padStart(2, "0")}
+    </span>
+
+    <div className="min-w-0">
+      <h3 className="font-mono text-step-1 font-semibold text-ink">{project.title}</h3>
+      <p className="mt-2 max-w-[62ch] text-step--1 leading-relaxed text-ink-muted">
+        {project.description}
+      </p>
+      <TagLine tags={project.tags} className="mt-4" />
+    </div>
+
+    <div className="flex flex-row items-center justify-between gap-3 md:flex-col md:items-end md:justify-start md:pt-1">
+      <StatusSignal status={project.status} />
+      <ProjectLinks {...project} />
+    </div>
+  </article>
+);

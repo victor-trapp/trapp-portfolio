@@ -1,86 +1,165 @@
-@import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.cursive {
-  font-family: "Cedarville Cursive", cursive;
+@layer base {
+  :root {
+    /* Layout ------------------------------------------------------------ */
+    --nav-h: 4rem;
+
+    /* Colour ramp ------------------------------------------------------- */
+    /* Deep void -> nebula purple -> ion cyan. Everything else derives. */
+    --void: 258 62% 4%;
+    --surface: 262 45% 8%;
+    --surface-raised: 264 40% 12%;
+    --border: 265 40% 22%;
+
+    --nebula: 267 84% 62%;
+    /* Small text on --surface needs 4.5:1; the base tone measures 4.38:1. */
+    --nebula-text: 267 84% 68%;
+    --nebula-dim: 267 60% 42%;
+    --ion: 187 92% 62%;
+    --plasma: 292 84% 66%;
+
+    --text: 0 0% 100%;
+    --text-muted: 255 16% 72%;
+    --text-faint: 255 12% 55%;
+
+    /* Type scale -------------------------------------------------------- */
+    /* Fluid, clamped so it never gets silly at either end. */
+    --step--1: clamp(0.83rem, 0.79rem + 0.18vw, 0.94rem);
+    --step-0: clamp(1rem, 0.95rem + 0.24vw, 1.13rem);
+    --step-1: clamp(1.2rem, 1.11rem + 0.43vw, 1.5rem);
+    --step-2: clamp(1.44rem, 1.29rem + 0.73vw, 2rem);
+    --step-3: clamp(1.73rem, 1.49rem + 1.18vw, 2.66rem);
+    --step-4: clamp(2.07rem, 1.71rem + 1.83vw, 3.55rem);
+    --step-5: clamp(2.49rem, 1.94rem + 2.75vw, 4.73rem);
+
+    /* Motion ------------------------------------------------------------ */
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: hsl(var(--void));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: transparent;
+    color: hsl(var(--text));
+    font-size: var(--step-0);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Anything that scrolls to a hash clears the fixed navbar. */
+  :target {
+    scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+  }
+
+  ::selection {
+    background-color: hsl(var(--nebula) / 0.35);
+    color: hsl(var(--text));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ion));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
-.Welcome-text {
-  background: linear-gradient(0deg,
-      rgba(255, 255, 255, 0.4),
-      rgba(255, 255, 255, 0.4)),
-    linear-gradient(90.01deg, #e59cff 0.01%, #ba9cff 50.01%, #9cb2ff 100%);
-  background-blend-mode: normal, screen;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+@layer components {
+  /*
+   * The cutout ends mid-thigh, so a hard bottom edge would read as a sticker.
+   * Fading the lower band makes him emerge out of the dark instead, and lets
+   * him sit on the divider rather than stop at it.
+   */
+  .portrait-cutout {
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 15%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 15%);
+  }
+
+  /*
+   * poimandres emits comments as #767C9DB0 — an 8-digit hex whose B0 alpha
+   * composites to #555773 over our code background, i.e. 2.85:1, under the
+   * 4.5:1 WCAG AA floor. Shiki writes colours inline, so this needs
+   * !important. #7b7ea6 keeps the hue and measures 5.12:1.
+   */
+  pre span[style*="#767C9DB0"] {
+    color: #7b7ea6 !important;
+  }
+
+  /*
+   * HUD corner brackets. Four L-shaped ticks drawn as background gradients, so
+   * any element can wear them without extra markup. --hud-color and
+   * --hud-size tune them per use.
+   */
+  .hud {
+    --hud-color: hsl(var(--ion) / 0.55);
+    --hud-size: 12px;
+    --hud-w: 1px;
+    background-image:
+      linear-gradient(var(--hud-color), var(--hud-color)),
+      linear-gradient(var(--hud-color), var(--hud-color)),
+      linear-gradient(var(--hud-color), var(--hud-color)),
+      linear-gradient(var(--hud-color), var(--hud-color)),
+      linear-gradient(var(--hud-color), var(--hud-color)),
+      linear-gradient(var(--hud-color), var(--hud-color)),
+      linear-gradient(var(--hud-color), var(--hud-color)),
+      linear-gradient(var(--hud-color), var(--hud-color));
+    background-repeat: no-repeat;
+    background-size:
+      var(--hud-size) var(--hud-w),
+      var(--hud-w) var(--hud-size),
+      var(--hud-size) var(--hud-w),
+      var(--hud-w) var(--hud-size),
+      var(--hud-size) var(--hud-w),
+      var(--hud-w) var(--hud-size),
+      var(--hud-size) var(--hud-w),
+      var(--hud-w) var(--hud-size);
+    background-position:
+      top left,
+      top left,
+      top right,
+      top right,
+      bottom left,
+      bottom left,
+      bottom right,
+      bottom right;
+  }
+
+  /* Faint engineering grid, masked so it fades out instead of ending in a box. */
+  .grid-texture {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  }
+
+  /* Mono telemetry label: "01 // SYSTEMS". */
+  .telemetry {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--step--1);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: hsl(var(--text-faint));
+  }
 }
 
-.Welcome-box {
-  isolation: isolate;
-  overflow: hidden;
-  align-items: center;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  border-radius: 32px;
-  box-shadow: inset 0 -7px 11px #2d2d301f;
-  display: flex;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-  position: relative;
-  width: -moz-max-content;
-  width: max-content;
-  transition: 0.45s cubic-bezier(0.6, 0.6, 0, 1) box-shadow;
-}
-
-.button-primary {
-  background: linear-gradient(180deg,
-      rgba(57, 32, 90, 0) 0%,
-      rgba(60, 8, 126, 0.32) 100%),
-    rgba(113, 47, 255, 0.12);
-  box-shadow: inset 0 0 12px #bf97ff3d;
-}
-
-.button-primary:hover {
-  background: linear-gradient(180deg,
-      rgba(60, 8, 126, 0) 0%,
-      rgba(60, 8, 126, 0.42) 100%),
-    rgba(113, 47, 255, 0.24);
-  box-shadow: inset 0 0 12px #bf97ff70;
-}
-
-/* Hide scrollbar for IE, Edge and Firefox */
-.scrollbar-hidden {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
-.scrollbar-hidden::-webkit-scrollbar {
-  display: none;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: #000;
-}
-
-body {
-  background-color: transparent;
-}
-
-.video-feather {
-  -webkit-mask-image: radial-gradient(
-    circle at center,
-    rgba(0, 0, 0, 1) 68%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: radial-gradient(
-    circle at center,
-    rgba(0, 0, 0, 1) 68%,
-    rgba(0, 0, 0, 0) 100%
-  );
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

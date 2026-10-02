@@ -1,49 +1,48 @@
-import { SkillDataProvider } from "@/components/ui/skill-data-provider";
-import { SkillText } from "@/components/ui/skill-text";
-
-import { OTHER_SKILL, SKILL_DATA } from "@/data";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { SKILL_GROUPS } from "@/data";
 
 export const Skills = () => {
   return (
-    <section
-      id="skills"
-      className="
-    relative overflow-visible
-    flex flex-col items-center
-    pt-10 md:pt-14 lg:pt-16
-    pb-20 md:pb-24">
+    <section id="skills" className="relative mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+      <SectionHeading index="01" label="Onboard systems" title="What I'm working with">
+        <p>
+          Most of this is running in the lab right now. Linux is where I came from and it&apos;s
+          still underneath every bit of it. It just isn&apos;t the headline any more.
+        </p>
+      </SectionHeading>
 
-      <SkillText />
+      {/* gap-px over a border-coloured backdrop draws hairlines between cells. */}
+      <div className="mt-12 grid grid-cols-1 gap-px border border-edge/60 bg-edge/60 sm:grid-cols-2 lg:grid-cols-3">
+        {SKILL_GROUPS.map((group, index) => (
+          <Reveal
+            key={group.title}
+            delay={index * 0.05}
+            className="group relative flex flex-col bg-void p-6 transition-colors duration-300 hover:bg-surface"
+          >
+            <span
+              aria-hidden
+              className="hud pointer-events-none absolute inset-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            />
+            <p className="telemetry text-[0.65rem]">
+              <span className="text-ion">SYS-{String(index + 1).padStart(2, "0")}</span>
+            </p>
+            <h3 className="mt-3 font-display text-step-1 font-semibold text-ink">{group.title}</h3>
+            <p className="mt-2 text-step--1 leading-relaxed text-ink-faint">{group.blurb}</p>
 
-      <div className="flex flex-row justify-around flex-wrap mt-4 gap-5 items-center">
-        {SKILL_DATA.map((skill, i) => (
-          <SkillDataProvider
-            key={skill.skill_name}
-            src={skill.image}
-            name={skill.skill_name}
-            width={skill.width}
-            height={skill.height}
-            index={i}
-          />
+            <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-2 pt-6">
+              {group.skills.map(({ name, icon: Icon }) => (
+                <li
+                  key={name}
+                  className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] text-ink-muted transition-colors group-hover:text-ink"
+                >
+                  <Icon aria-hidden className="h-3.5 w-3.5 shrink-0 text-ion/80" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         ))}
-      </div>
-      <div className="flex flex-row justify-around flex-wrap mt-4 gap-5 items-center">
-        {OTHER_SKILL.map((skill, i) => (
-          <SkillDataProvider
-            key={skill.skill_name}
-            src={skill.image}
-            name={skill.skill_name}
-            width={skill.width}
-            height={skill.height}
-            index={i}
-          />
-        ))}
-      </div>
-
-      <div className="w-full h-full absolute">
-        <div className="w-full h-full z-[-40] opacity-20 absolute flex items-center justify-center bg-cover">
-
-        </div>
       </div>
     </section>
   );

@@ -1,0 +1,83 @@
+Nine VMs on one Proxmox box, defined in Terraform with the `bpg/proxmox` provider.
+State lives in Azure Blob Storage.
+
+## Why not just click around in the web UI
+
+Half the lab was built by hand. That was fine right up until I wanted to change
+something and couldn’t remember what I’d set six weeks earlier.
+
+Starting from a host that already had machines on it made this more useful than
+starting from an empty one. An empty host is a tutorial. A host with nine VMs on
+it forces the real question: which of these can I throw away, and which ones have
+something on the disk I would actually miss?
+
+## Two kinds of VM
+
+The Kairos and Ubuntu lab machines are provisioned by Terraform. It creates them,
+it can destroy them, and I don’t mind if it does.
+
+My control station and the Talos nodes existed before any of this and were
+imported into state. Those carry:
+
+```hcl
+lifecycle {
+  prevent_destroy = true
+}
+```
+
+Terraform now refuses to plan a destroy on them, rather than offering me the
+chance to approve one by accident.
+
+<Callout tone="lesson">
+  Importing a machine puts it under Terraform’s control. It does not give me a way to rebuild what
+  is on its disk. Those are two separate problems and I had been treating them as one.
+</Callout>
+
+## One file, nine resource blocks
+
+It’s a single root module with one resource block per VM. That reads well and it
+repeats itself constantly.
+
+I know where that goes: modules, and a real separation between environments. It’s
+what I’m working through on the Azure side. Here I would rather feel the
+repetition first and get a concrete reason for the module, instead of building an
+abstraction over nine VMs because a blog post said to.
+
+## State in Azure
+
+State goes to `proxmox/terraform.tfstate`. Auth is Entra ID through `az login`, so
+there’s no storage account key sitting in the Terraform config.
+
+The Proxmox API token is loaded from a gitignored file, and saved plans are
+gitignored too. A `tfplan` holds resource values in the clear and is not something
+to push by accident.
+
+```bash
+source .proxmox-env
+terraform plan -out tfplan
+terraform apply tfplan
+```
+
+I read the plan before applying it. Properly, line by line, when there’s an import
+or a rename in it. Which brings me to the useful mistake.
+
+## The rename that wanted to delete a VM
+
+I renamed a resource in the config. Terraform read that as: destroy `cp_01`, create
+`kairos_cp`. Same machine, new address, and nothing in the world tells Terraform
+those are the same thing unless I say so:
+
+```hcl
+moved {
+  from = proxmox_virtual_environment_vm.cp_01
+  to   = proxmox_virtual_environment_vm.kairos_cp
+}
+```
+
+That was the point where state stopped being a file Terraform handles somewhere in
+the background and became something I have opinions about.
+
+## Still wrong
+
+The Kairos ISO comes from a local build path, and old images pile up until I delete
+them by hand.

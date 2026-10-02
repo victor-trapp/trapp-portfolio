@@ -1,52 +1,60 @@
 import type { Metadata } from "next";
 
+import { env } from "@/lib/env";
+
+/**
+ * Canonical origin. Defaults to localhost because there is no public domain
+ * yet; set NEXT_PUBLIC_SITE_URL to a real hostname and sitemap, robots, OG
+ * image URLs and JSON-LD all follow from it.
+ */
+export const SITE_URL = env.siteUrl;
+
+export const SITE_NAME = "Victor Antunes";
+export const SITE_TITLE = "Victor Antunes — Junior Platform Engineer";
+export const SITE_DESCRIPTION =
+  "I’m Victor, a platform engineer in the UK. Kubernetes, Terraform and Go, on immutable " +
+  "Linux nodes I build myself. Most of it runs in a Proxmox lab at home.";
+
 export const siteConfig: Metadata = {
-  title: " Portfolio | Victor Antunes",
-  description: "Welcome.",
-  icons: {
-    icon: [
-      {
-        url: "/images/icons/icon1.png",
-        type: "image/png",
-      },
-      {
-        url: "/images/icons/icon2.png",
-        type: "image/png",
-      },
-    ],
-    apple: [
-      {
-        url: "/images/icons/apple.png",
-        type: "image/png",
-      },
-    ],
-    shortcut: [
-      {
-        url: "/images/icons/favicon.ico",
-        type: "image/x-icon",
-      },
-    ],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s — ${SITE_NAME}`,
   },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: "https://github.com/victor-trapp" }],
+  creator: SITE_NAME,
   keywords: [
-    "reactjs",
-    "nextjs",
-    "vercel",
-    "react",
-    "portfolio",
-    "framer-motion",
-    "motion",
-    "animation",
-    "postcss",
-    "prettier",
-    "tailwindcss",
-    "javascript",
-    "typescript",
-    "eslint",
-    "html",
-    "css",
-  ] as Array<string>,
-  authors: {
-    name: "Victor Antunes",
-    url: "https://github.com/victor-trapp/antunes-lab",
+    "platform engineering",
+    "kubernetes",
+    "terraform",
+    "infrastructure as code",
+    "talos linux",
+    "kairos",
+    "immutable infrastructure",
+    "golang",
+    "helm",
+    "proxmox",
+    "edge computing",
+    "linux",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
-} as const;
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+};
