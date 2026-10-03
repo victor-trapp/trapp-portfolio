@@ -121,12 +121,12 @@ export const HeroContent = () => {
           </motion.div>
         </div>
 
-        {/* Desktop: portrait anchored to the bottom of the hero. */}
+        {/* Desktop: portrait centred against the copy. */}
         <motion.div
           variants={rise(0.25)}
-          className="pointer-events-none absolute inset-y-0 right-0 hidden lg:block"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden items-center lg:flex"
         >
-          <Portrait className="relative h-full max-h-[760px] w-[clamp(300px,30vw,420px)]" />
+          <Portrait className="relative h-full max-h-[680px] w-[clamp(270px,27vw,375px)]" />
         </motion.div>
       </div>
 

@@ -87,14 +87,26 @@ export const StarField = () => {
       // Cap DPR at 2: past that the extra pixels cost real time and nobody
       // can see the difference on a field of 1px dots.
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
+      const nextWidth = canvas.clientWidth;
+      const nextHeight = canvas.clientHeight;
+      if (nextWidth === width && nextHeight === height) return;
 
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      canvas.width = Math.round(nextWidth * dpr);
+      canvas.height = Math.round(nextHeight * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      stars = createStars(width, height);
+      // Mobile browsers change the viewport height as the address bar shows
+      // and hides during scroll. Reseeding then makes every star jump, so a
+      // height-only change just stretches the existing field to fit.
+      if (nextWidth === width && stars.length > 0) {
+        const scale = nextHeight / height;
+        for (const star of stars) star.y *= scale;
+      } else {
+        stars = createStars(nextWidth, nextHeight);
+      }
+
+      width = nextWidth;
+      height = nextHeight;
     };
 
     const draw = (time: number) => {
@@ -158,11 +170,16 @@ export const StarField = () => {
   }, [reducedMotion]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-void" aria-hidden>
+    // h-lvh: sized to the largest viewport, so the mobile address bar showing
+    // and hiding during scroll doesn't resize the backdrop.
+    <div
+      className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh h-screen overflow-hidden bg-void"
+      aria-hidden
+    >
       {/* Nebula glows are static, so CSS gradients are cheaper than painting them. */}
-      <div className="absolute -left-1/4 top-[-10%] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.16),transparent_65%)] blur-3xl" />
-      <div className="absolute -right-1/4 top-[25%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.10),transparent_65%)] blur-3xl" />
-      <div className="absolute bottom-[-15%] left-1/4 h-[55vh] w-[55vh] rounded-full bg-[radial-gradient(circle,rgba(217,70,239,0.10),transparent_65%)] blur-3xl" />
+      <div className="absolute -left-1/4 top-[-10%] h-[70lvh] w-[70lvh] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.16),transparent_65%)] blur-3xl" />
+      <div className="absolute -right-1/4 top-[25%] h-[60lvh] w-[60lvh] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.10),transparent_65%)] blur-3xl" />
+      <div className="absolute bottom-[-15%] left-1/4 h-[55lvh] w-[55lvh] rounded-full bg-[radial-gradient(circle,rgba(217,70,239,0.10),transparent_65%)] blur-3xl" />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );
