@@ -1,17 +1,16 @@
 Nine VMs on one Proxmox box, defined in Terraform with the `bpg/proxmox` provider.
 State lives in Azure Blob Storage.
 
-## Why not just click around in the web UI
+## Why I moved to Terraform
 
 Half the lab was built by hand. That was fine right up until I wanted to change
 something and couldn’t remember what I’d set six weeks earlier.
 
-Starting from a host that already had machines on it made this more useful than
-starting from an empty one. An empty host is a tutorial. A host with nine VMs on
-it forces the real question: which of these can I throw away, and which ones have
-something on the disk I would actually miss?
+Working with an existing lab introduced an important constraint: some VMs could be
+recreated, while others contained configuration or data I needed to preserve. I had
+to account for that before bringing them under Terraform management.
 
-## Two kinds of VM
+## Provisioning new VMs and importing existing ones
 
 The Kairos and Ubuntu lab machines are provisioned by Terraform. It creates them,
 it can destroy them, and I don’t mind if it does.
@@ -26,22 +25,21 @@ lifecycle {
 ```
 
 Terraform now refuses to plan a destroy on them, rather than offering me the
-chance to approve one by accident.
+chance to approve one by accident. It only covers changes made through Terraform
+while that block is in the configuration: removing the resource block removes the
+protection with it, and nothing stops someone deleting the VM from the Proxmox web
+UI.
 
 <Callout tone="lesson">
   Importing a machine puts it under Terraform’s control. It does not give me a way to rebuild what
   is on its disk. Those are two separate problems and I had been treating them as one.
 </Callout>
 
-## One file, nine resource blocks
+## Current structure and next steps
 
-It’s a single root module with one resource block per VM. That reads well and it
-repeats itself constantly.
-
-I know where that goes: modules, and a real separation between environments. It’s
-what I’m working through on the Azure side. Here I would rather feel the
-repetition first and get a concrete reason for the module, instead of building an
-abstraction over nine VMs because a blog post said to.
+The configuration currently uses one resource block per VM. This makes each machine
+easy to inspect, but introduces repetition. A next step is to identify which
+settings belong in a reusable module.
 
 ## State in Azure
 
@@ -74,10 +72,10 @@ moved {
 }
 ```
 
-That was the point where state stopped being a file Terraform handles somewhere in
-the background and became something I have opinions about.
+This showed me why Terraform resource addresses matter, and how a `moved` block can
+preserve the relationship between an existing VM and its configuration.
 
-## Still wrong
+## Current limitations
 
 The Kairos ISO comes from a local build path, and old images pile up until I delete
 them by hand.

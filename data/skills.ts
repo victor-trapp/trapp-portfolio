@@ -41,7 +41,7 @@ export const SKILL_GROUPS = [
   {
     title: "Kubernetes",
     blurb:
-      "Two clusters in the lab. Deployments, Helm charts, probes, and working out why a pod is in CrashLoopBackOff.",
+      "Running two lab clusters and working with deployments, Helm charts and health probes, alongside day-to-day troubleshooting.",
     skills: [
       { name: "Kubernetes", icon: SiKubernetes },
       { name: "Helm", icon: SiHelm },
@@ -51,7 +51,7 @@ export const SKILL_GROUPS = [
   {
     title: "Infrastructure as code",
     blurb:
-      "Terraform holds the nine Proxmox VMs, with state in Azure Blob and no storage keys anywhere in the config.",
+      "Managing nine Proxmox VMs with Terraform, with remote state in Azure Blob Storage and Entra ID authentication.",
     skills: [
       { name: "Terraform", icon: SiTerraform },
       { name: "Proxmox", icon: SiProxmox },
@@ -62,7 +62,7 @@ export const SKILL_GROUPS = [
   {
     title: "Immutable OS & edge",
     blurb:
-      "Talos and Kairos nodes, built as images rather than configured over SSH. Reboot is the real test.",
+      "Exploring image-based Linux systems with Talos and Kairos, including installation, node configuration and behaviour after a reboot.",
     skills: [
       { name: "Talos", icon: SiTalos },
       { name: "k3s", icon: SiK3S },
@@ -72,7 +72,7 @@ export const SKILL_GROUPS = [
   {
     title: "Go",
     blurb:
-      "The language I actually want to be writing. A terminal dashboard and an HTTP service so far, both pointed at the real lab rather than at test data.",
+      "Building practical tools for my lab, including a terminal dashboard and an HTTP service deployed to Kubernetes.",
     skills: [
       { name: "Go", icon: SiGo },
       { name: "Bash", icon: SiGnubash },
@@ -81,7 +81,7 @@ export const SKILL_GROUPS = [
   {
     title: "Delivery",
     blurb:
-      "Every push runs format, lint, typecheck and build before anything is allowed near an image.",
+      "Using GitHub Actions on this portfolio to run formatting, linting, type-checking and build checks on every push and pull request.",
     skills: [
       { name: "Git", icon: SiGit },
       { name: "GitHub Actions", icon: SiGithubactions },
@@ -89,7 +89,8 @@ export const SKILL_GROUPS = [
   },
   {
     title: "Web",
-    blurb: "This site, and a budget app I’m building on the side.",
+    blurb:
+      "Building this portfolio and a personal budget application with Next.js, TypeScript and PostgreSQL.",
     skills: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "React", icon: SiReact },

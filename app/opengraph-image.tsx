@@ -10,8 +10,8 @@ export default function Image() {
   return new ImageResponse(
     <OgFrame
       eyebrow="Junior Platform Engineer"
-      title="Hi, I’m Victor. I build platforms."
-      description="Kubernetes, Terraform and Go, on immutable Linux nodes I build myself. Most of it runs in a Proxmox lab at home."
+      title="Hi, I’m Victor. From sysadmin to platform engineering."
+      description="A background in Linux support, now working hands-on with Kubernetes, Terraform and Go in my home lab."
       tags={["Kubernetes", "Terraform", "Go", "Talos"]}
     />,
     size,

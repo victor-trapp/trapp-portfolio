@@ -12,8 +12,8 @@ export const SITE_URL = env.siteUrl;
 export const SITE_NAME = "Victor Antunes";
 export const SITE_TITLE = "Victor Antunes — Junior Platform Engineer";
 export const SITE_DESCRIPTION =
-  "I’m Victor, a platform engineer in the UK. Kubernetes, Terraform and Go, on immutable " +
-  "Linux nodes I build myself. Most of it runs in a Proxmox lab at home.";
+  "I’m Victor, a junior platform engineer based in the UK with a background in Linux support. " +
+  "Projects and write-ups from my home lab: Kubernetes, Terraform, Go and Proxmox.";
 
 export const siteConfig: Metadata = {
   metadataBase: new URL(SITE_URL),

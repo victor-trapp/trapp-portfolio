@@ -12,10 +12,10 @@ export const Projects = () => {
       id="projects"
       className="relative mx-auto w-full max-w-6xl px-6 pb-24 pt-8 md:pb-32 md:pt-12"
     >
-      <SectionHeading index="03" label="Mission log" title="Things I've built">
+      <SectionHeading index="03" label="Projects" title="Things I've built">
         <p>
-          These all live in antunes-lab. Each one started because I wanted to know how a specific
-          piece behaves once you actually run it, rather than how the docs say it behaves.
+          Hands-on projects from my home lab, covering infrastructure automation, Kubernetes, Linux
+          and Go. Each one includes the implementation, the decisions behind it and what I learned.
         </p>
       </SectionHeading>
 
@@ -26,9 +26,9 @@ export const Projects = () => {
       )}
 
       <div className="mt-14">
-        <div className="telemetry hidden grid-cols-[4rem_1fr_13rem] gap-x-8 border-b border-edge/60 px-4 pb-3 text-[0.65rem] md:grid">
-          <span>msn</span>
-          <span>payload</span>
+        <div className="telemetry hidden grid-cols-[4rem_1fr_17rem] gap-x-8 border-b border-edge/60 px-4 pb-3 text-[0.65rem] md:grid">
+          <span>No.</span>
+          <span>Project</span>
           <span className="text-right">status</span>
         </div>
 

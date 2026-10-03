@@ -19,8 +19,8 @@ export default function WorkIndexPage() {
       </p>
       <h1 className="mt-4 font-display text-step-4 font-bold tracking-tight text-ink">Write-ups</h1>
       <p className="mt-4 max-w-[60ch] text-ink-muted">
-        What I built, where it went wrong, and what I&apos;d do differently. It&apos;s my own lab,
-        so the scope is small and the mistakes are all mine.
+        Technical notes from my home lab: what I built, the decisions I made, the problems I
+        encountered and what I would improve next.
       </p>
 
       <ul className="mt-12 divide-y divide-edge/60 border-y border-edge/60">

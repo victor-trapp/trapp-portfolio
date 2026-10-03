@@ -13,14 +13,14 @@ export const Footer = () => {
             <p className="telemetry flex items-center gap-3">
               <span className="text-ion">04</span>
               <span aria-hidden className="h-px w-8 bg-edge" />
-              Open a channel
+              Contact
             </p>
             <h2 className="mt-4 font-display text-step-3 font-semibold tracking-tight text-ink">
-              Hiring for platform work?
+              Let&apos;s connect
             </h2>
             <p className="mt-2 max-w-[48ch] text-ink-muted">
-              I&apos;m looking for a junior platform or infrastructure role. Happy to walk through
-              any of the lab.
+              Interested in Linux, platform engineering or anything in my home lab? I&apos;m happy
+              to talk through any of these projects.
             </p>
           </div>
           <Link

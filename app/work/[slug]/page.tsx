@@ -6,6 +6,7 @@ import { HiArrowLeft, HiArrowUpRight } from "react-icons/hi2";
 
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { ArticleJsonLd } from "@/components/seo/json-ld";
+import { STATUS_LABEL } from "@/data/projects";
 import { caseStudies, getCaseStudy, readCaseStudySource } from "@/lib/content";
 import { mdxOptions, readingTime } from "@/lib/mdx";
 
@@ -67,7 +68,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <p className="mt-4 text-step-1 leading-relaxed text-ink-muted">{project.description}</p>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-step--1 text-ink-faint">
-          <span>{project.status}</span>
+          <span>{STATUS_LABEL[project.status]}</span>
           <span>{readingTime(source)} min read</span>
           <Link
             href={project.repo}
@@ -75,7 +76,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             rel="noreferrer noopener"
             className="inline-flex items-center gap-1 text-ion transition-colors hover:text-ink"
           >
-            Source
+            View source
             <HiArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>

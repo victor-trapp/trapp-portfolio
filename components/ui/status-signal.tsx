@@ -1,10 +1,11 @@
-import type { ProjectStatus } from "@/data/projects";
+import { STATUS_LABEL, type ProjectStatus } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-const SIGNAL: Record<ProjectStatus, { dot: string; text: string; label: string }> = {
-  Live: { dot: "bg-emerald-400", text: "text-emerald-300", label: "Live" },
-  "In Progress": { dot: "bg-amber-400", text: "text-amber-300", label: "Building" },
-  Planned: { dot: "bg-ink-faint", text: "text-ink-faint", label: "Planned" },
+const SIGNAL: Record<ProjectStatus, { dot: string; text: string }> = {
+  Live: { dot: "bg-emerald-400", text: "text-emerald-300" },
+  "In Progress": { dot: "bg-amber-400", text: "text-amber-300" },
+  Experiment: { dot: "bg-nebula", text: "text-nebula-text" },
+  Planned: { dot: "bg-ink-faint", text: "text-ink-faint" },
 };
 
 /** Status as a transmitter light: live projects pulse, the rest hold steady. */
@@ -19,7 +20,7 @@ export const StatusSignal = ({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em]",
+        "inline-flex items-center gap-2 whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.18em]",
         signal.text,
         className,
       )}
@@ -30,7 +31,7 @@ export const StatusSignal = ({
         )}
         <span className={cn("relative h-1.5 w-1.5 rounded-full", signal.dot)} />
       </span>
-      {signal.label}
+      {STATUS_LABEL[status]}
     </span>
   );
 };

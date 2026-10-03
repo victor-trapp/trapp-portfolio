@@ -18,14 +18,13 @@ export const LabPreview = () => {
             labtui
           </h2>
           <p className="mt-4 max-w-[52ch] text-ink-muted">
-            A terminal dashboard for the lab. Proxmox VMs and Kubernetes nodes, pods and events in
-            one view, sorted so the broken things sit at the top. It reads the same kubeconfig and
-            the same Proxmox token as everything else, and it shows whatever it can reach instead of
-            refusing to start because half the lab is down.
+            A terminal dashboard that brings Proxmox VMs and Kubernetes resources into one view. It
+            highlights resources that need attention and continues to show available information
+            when part of the lab is unreachable.
           </p>
           <p className="mt-4 max-w-[52ch] text-step--1 text-ink-faint">
-            The interface is Bubble Tea. There&apos;s a demo mode with canned data, so you can run
-            it with no cluster and no credentials.
+            Built in Go with Bubble Tea, it uses existing Kubernetes and Proxmox credentials. A demo
+            mode lets you explore the interface without connecting to a cluster.
           </p>
 
           <Link
@@ -34,7 +33,7 @@ export const LabPreview = () => {
             rel="noreferrer noopener"
             className="mt-7 inline-flex items-center gap-1 font-mono text-step--1 text-ink-muted transition-colors hover:text-ion"
           >
-            source
+            View source
             <HiArrowUpRight className="h-4 w-4" />
           </Link>
         </Reveal>

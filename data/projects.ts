@@ -1,4 +1,12 @@
-export type ProjectStatus = "Live" | "In Progress" | "Planned";
+export type ProjectStatus = "Live" | "In Progress" | "Experiment" | "Planned";
+
+/** How each status reads on the site. "Live" means deployed in the lab, not production. */
+export const STATUS_LABEL: Record<ProjectStatus, string> = {
+  Live: "Running in my lab",
+  "In Progress": "In development",
+  Experiment: "Experiment",
+  Planned: "Planned",
+};
 
 export type ProjectItem = {
   /** Used for the case-study route: /work/<slug>. */
@@ -20,7 +28,7 @@ const PROJECT_LIST = [
     slug: "antunes-lab",
     title: "antunes-lab",
     description:
-      "The lab everything else comes out of. Proxmox on one box, Terraform in front of it, two Kubernetes clusters on top, and whatever I’m pulling apart that month.",
+      "My home lab for exploring platform engineering: Proxmox infrastructure managed with Terraform, two Kubernetes clusters, and practical experiments with Linux and Go.",
     repo: "https://github.com/victor-trapp/antunes-lab",
     tags: ["Kubernetes", "Terraform", "Proxmox", "Go", "Linux"],
     status: "Live",
@@ -30,7 +38,7 @@ const PROJECT_LIST = [
     slug: "proxmox-lab",
     title: "proxmox-lab",
     description:
-      "Nine Proxmox VMs defined in Terraform, state in Azure Blob. Several of them were built by hand first and imported, which is the part worth reading about.",
+      "Nine Proxmox VMs managed with Terraform and remote state in Azure Blob Storage. This project covers provisioning new machines, importing existing infrastructure and handling resource changes safely.",
     repo: "https://github.com/victor-trapp/antunes-lab/tree/main/proxmox-lab",
     tags: ["Terraform", "Proxmox", "Azure", "IaC"],
     status: "Live",
@@ -40,7 +48,7 @@ const PROJECT_LIST = [
     slug: "trapp-os",
     title: "trapp-os",
     description:
-      "A Kairos image for the lab with k3s, a boot menu, a login banner and the node config baked in. Boot the ISO and a control plane installs itself.",
+      "A customised Kairos image for provisioning a k3s control-plane node in my lab, with unattended installation, node configuration and custom boot and login screens.",
     repo: "https://github.com/victor-trapp/antunes-lab/tree/main/experiments/kairos",
     tags: ["Kairos", "k3s", "Immutable Linux", "Edge"],
     status: "Live",
@@ -50,7 +58,7 @@ const PROJECT_LIST = [
     slug: "edge-status-api",
     title: "edge-status-api",
     description:
-      "A Go HTTP service running on the Talos cluster. Helm chart, liveness and readiness probes, resource limits, and a NodePort so I can curl it from the lab network.",
+      "A small Go HTTP service used to practise deploying applications to Kubernetes, including container builds, Helm packaging, health probes and resource configuration.",
     repo: "https://github.com/victor-trapp/antunes-lab/tree/main/apps/edge-status-api",
     tags: ["Go", "Kubernetes", "Helm", "Talos", "Docker"],
     status: "Live",
@@ -60,7 +68,7 @@ const PROJECT_LIST = [
     slug: "labtui",
     title: "labtui",
     description:
-      "A terminal dashboard in Go. Proxmox VMs and Kubernetes nodes, pods and events in one view, sorted so the broken things sit at the top.",
+      "A Go terminal dashboard for viewing Proxmox VMs alongside Kubernetes nodes, pods and events, with resources needing attention shown first.",
     repo: "https://github.com/victor-trapp/antunes-lab/tree/main/apps/labtui",
     tags: ["Go", "Kubernetes", "Bubble Tea", "client-go"],
     status: "In Progress",
@@ -69,17 +77,17 @@ const PROJECT_LIST = [
     slug: "kube-aliases",
     title: "kube-aliases",
     description:
-      "Shell functions that map systemctl and journalctl onto kubectl. It works, and using it is what taught me why I’d rather not.",
+      "A Bash experiment that maps familiar Linux service commands to Kubernetes operations, exploring where those similarities help and where they break down.",
     repo: "https://github.com/victor-trapp/antunes-lab/tree/main/experiments",
     tags: ["Bash", "Kubernetes", "Developer Experience"],
-    status: "Live",
+    status: "Experiment",
     hasCaseStudy: true,
   },
   {
     slug: "budget-app",
     title: "Budget App",
     description:
-      "A monthly budget planner. Income, expense categories, and an avalanche-method simulation for paying debt down in the right order.",
+      "A personal budget planner for tracking monthly income and expenses, with a debt-repayment simulation that prioritises higher-interest balances.",
     repo: "https://github.com/victor-trapp",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
     status: "In Progress",

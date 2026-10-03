@@ -1,8 +1,9 @@
-A Go HTTP service running on the Talos cluster. It is deliberately boring: no
-database, no queue, nothing much to go wrong inside the application. Everything
-interesting about it happens outside the binary.
+A small Go HTTP service deployed to my Talos Kubernetes cluster. I kept the
+application simple so I could focus on the deployment workflow: building the
+container, packaging it with Helm and configuring how Kubernetes runs and exposes
+it.
 
-## Why so small
+## Why I kept the application simple
 
 I wanted the gap between “I wrote a program” and “it is serving traffic in a
 cluster” under a microscope. An application with a database in it hides that gap.
@@ -44,20 +45,19 @@ curl http://<worker-ip>:30080/version
 a rollout I can see which pod answered me instead of guessing whether I’m still
 talking to the old one.
 
-## The probes are honest about being useless
+## Health probes: current behaviour and limitations
 
-Liveness and readiness are separate endpoints, which is the right shape. Both
-currently return a fixed response and check nothing.
-
-That’s fine while the service has no dependencies and stops being fine the moment
-it gets one. As it stands, readiness means “the process is up”, which is already
-what liveness means. Two endpoints, one piece of information.
+The service has separate liveness and readiness endpoints, but both currently
+return fixed responses. They confirm that the HTTP service can respond; they do not
+check downstream dependencies or more detailed application health. If dependencies
+are added, the readiness check will need to reflect whether the service can handle
+requests.
 
 Writing the chart is also what made me stop skipping past resource requests and
 limits. It is very easy to deploy something with neither and never find out until
 the node is the thing that fails.
 
-## Still running as root
+## Next improvement: run as a non-root user
 
-The runtime image still runs as root. There is no excuse for that in a container
-whose entire job is to hand back a handful of JSON documents.
+The runtime container currently runs as root. A next step is to configure a
+non-root user and an appropriate Kubernetes security context.

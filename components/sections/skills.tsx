@@ -5,10 +5,11 @@ import { SKILL_GROUPS } from "@/data";
 export const Skills = () => {
   return (
     <section id="skills" className="relative mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
-      <SectionHeading index="01" label="Onboard systems" title="What I'm working with">
+      <SectionHeading index="01" label="Tools & technologies" title="What I'm working with">
         <p>
-          Most of this is running in the lab right now. Linux is where I came from and it&apos;s
-          still underneath every bit of it. It just isn&apos;t the headline any more.
+          My projects build on a foundation in Linux, networking and troubleshooting. These are the
+          tools I&apos;m using to explore infrastructure automation, application delivery and
+          platform engineering.
         </p>
       </SectionHeading>
 

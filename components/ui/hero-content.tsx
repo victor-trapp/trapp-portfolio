@@ -4,8 +4,6 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { LAB_FACTS } from "@/data";
-
 const rise = (delay: number) => ({
   hidden: { opacity: 0, y: 22 },
   visible: {
@@ -75,7 +73,7 @@ export const HeroContent = () => {
               Junior Platform Engineer
             </span>
             <span className="hidden font-mono text-step--1 text-ink-faint sm:inline">
-              · LON 51.5°N
+              · Based in the UK
             </span>
           </motion.div>
 
@@ -84,17 +82,18 @@ export const HeroContent = () => {
             className="mt-6 font-display text-step-5 font-bold leading-[1.02] tracking-tight text-ink lg:mt-7"
           >
             Hi, I&apos;m Victor.
-            <br />I build <span className="text-ion">platforms</span>.
+            <br />
+            From sysadmin to <span className="text-ion">platform engineering</span>.
           </motion.h1>
 
           <motion.p
             variants={rise(0.3)}
             className="mt-5 max-w-[44ch] text-step-0 text-ink-muted lg:mt-6"
           >
-            I&apos;m from Brazil and I&apos;ve been in the UK since 2019. Linux support is where I
-            started: services, networking, logs, production going wrong at the worst possible
-            moment. That&apos;s the layer everything else sits on. What I do now is Kubernetes,
-            Terraform and Go, on a Proxmox lab I can take apart whenever I want.
+            I&apos;m a Brazilian engineer based in the UK since 2019, with a background in Linux
+            support and systems administration. I&apos;m now moving into platform engineering,
+            building on that experience through hands-on work with Kubernetes, Terraform and Go.
+            This site brings together my home lab, projects and the lessons I learn along the way.
           </motion.p>
 
           <motion.div
@@ -122,7 +121,7 @@ export const HeroContent = () => {
           </motion.div>
         </div>
 
-        {/* Desktop: stands on the divider, bottom-aligned to the facts band. */}
+        {/* Desktop: portrait anchored to the bottom of the hero. */}
         <motion.div
           variants={rise(0.25)}
           className="pointer-events-none absolute inset-y-0 right-0 hidden lg:block"
@@ -131,24 +130,10 @@ export const HeroContent = () => {
         </motion.div>
       </div>
 
-      {/* Mobile: portrait sits between the copy and the facts band. */}
+      {/* Mobile: portrait sits below the copy. */}
       <motion.div variants={rise(0.25)} className="lg:hidden">
-        <Portrait className="relative mx-auto -mt-2 h-[min(38vh,330px)] w-[min(52vw,190px)]" />
+        <Portrait className="relative mx-auto mt-14 h-[min(38vh,330px)] w-[min(52vw,190px)] sm:mt-20" />
       </motion.div>
-
-      {/* Facts band gives the hero a baseline and something for him to stand on. */}
-      <motion.dl variants={rise(0.5)} className="relative z-20 grid grid-cols-3 gap-4 py-7">
-        {LAB_FACTS.map((fact, index) => (
-          <div key={fact.label} className="flex flex-col-reverse">
-            <dt className="telemetry mt-2 text-[0.65rem] sm:text-step--1">
-              <span className="text-ion">[{String(index + 1).padStart(2, "0")}]</span> {fact.label}
-            </dt>
-            <dd className="font-display text-step-2 font-semibold leading-none text-ink lg:text-step-3">
-              {fact.value}
-            </dd>
-          </div>
-        ))}
-      </motion.dl>
     </motion.div>
   );
 };

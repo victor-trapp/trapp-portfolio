@@ -157,7 +157,11 @@ export const LabTerminal = ({ className }: { className?: string }) => {
         <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-        <span className="ml-2 truncate text-ink-faint">labtui — talos + proxmox</span>
+        <span className="ml-2 truncate text-ink-faint">
+          labtui<span className="hidden sm:inline"> — talos + proxmox</span>
+        </span>
+        {/* Rows are copied from `labtui --demo`, not fetched from the lab. */}
+        <span className="ml-auto shrink-0 text-ink-faint">Demo preview</span>
       </div>
 
       <div className="p-4">
@@ -189,12 +193,12 @@ export const LabTerminal = ({ className }: { className?: string }) => {
           itself and announces what it is.
         */}
         <div
-          className="mt-4 min-h-[15.5rem] overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ion"
+          className="mt-4 min-h-[15.5rem] overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ion"
           tabIndex={0}
           role="group"
           aria-label={`labtui ${pane.label} output`}
         >
-          <div className="min-w-[30rem]">
+          <div className="w-max min-w-full">
             <div className={cn("grid gap-x-3 text-ink-faint", GRID[pane.key])} aria-hidden>
               <span />
               {pane.columns.map((c) => (
@@ -224,7 +228,14 @@ export const LabTerminal = ({ className }: { className?: string }) => {
           </div>
         </div>
 
-        <p className="mt-4 text-ink-faint">↑/↓ move · tab switch · r refresh · q quit</p>
+        <p className="mt-4 flex flex-wrap gap-x-2 text-ink-faint">
+          {["↑/↓ move", "tab switch", "r refresh", "q quit"].map((hint, i, arr) => (
+            <span key={hint} className="whitespace-nowrap">
+              {hint}
+              {i < arr.length - 1 && " ·"}
+            </span>
+          ))}
+        </p>
       </div>
     </div>
   );
