@@ -57,7 +57,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       "Website for a made-to-measure curtain manufacturer in Santa Catarina, Brazil, with enquiry and partner forms that go straight to WhatsApp.",
     repo: "https://github.com/victor-trapp/decor-cortinas",
     site: "https://www.decorcortinas.com",
-    tags: ["Next.js", "TypeScript", "Playwright", "Vercel"],
+    tags: ["Next.js", "TypeScript", "Playwright"],
     status: "Client",
   },
   {
@@ -66,7 +66,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     description:
       "Single-page site for an independent massage therapist in West London. No database or tracking, enquiries go to WhatsApp, phone or Instagram.",
     site: "https://brmassagetherapy.co.uk",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
+    tags: ["Next.js", "TypeScript", "Tailwind"],
     status: "Client",
   },
   {

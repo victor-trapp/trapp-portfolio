@@ -62,7 +62,7 @@ export const Footer = () => {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-edge/60 pt-6 font-mono text-step--1 text-ink-faint sm:flex-row sm:items-center sm:justify-between">
           <span>&copy; {new Date().getFullYear()} Victor Antunes</span>
-          <span>Next.js on Vercel · end of transmission</span>
+          <span>Next.js · end of transmission</span>
         </div>
       </div>
     </footer>
