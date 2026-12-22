@@ -49,10 +49,10 @@ export const Navbar = () => {
       <nav className="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
         <Link href="/" className="group flex items-center gap-2">
           <Image
-            src="/images/branding/logo.webp"
+            src="/images/branding/va-logo.webp"
             alt=""
-            width={40}
-            height={40}
+            width={44}
+            height={24}
             draggable={false}
             className="transition-transform duration-300 group-hover:scale-110"
           />
