@@ -9,7 +9,7 @@ export const SOCIALS = [
   {
     name: "GitHub",
     icon: RxGithubLogo,
-    link: "https://github.com/victor-trapp/antunes-lab",
+    link: "https://github.com/victor-trapp",
   },
   {
     name: "LinkedIn",

@@ -93,7 +93,7 @@ export const HeroContent = () => {
             I&apos;m a Brazilian engineer based in the UK since 2019, with a background in Linux
             support and systems administration. I&apos;m now moving into platform engineering,
             building on that experience through hands-on work with Kubernetes, Terraform and Go.
-            This site brings together my home lab, projects and the lessons I learn along the way.
+            This site is where I share what I&apos;ve built along the way.
           </motion.p>
 
           <motion.div
@@ -113,10 +113,10 @@ export const HeroContent = () => {
               </span>
             </Link>
             <Link
-              href="/work"
+              href="#ktrapp"
               className="hud px-6 py-3 font-mono text-step--1 text-ink-muted transition-colors duration-300 [--hud-color:hsl(var(--text-faint))] hover:text-ink hover:[--hud-color:hsl(var(--ion))]"
             >
-              Read the write-ups
+              See ktrapp
             </Link>
           </motion.div>
         </div>

@@ -1,4 +1,4 @@
-export type ProjectStatus = "Live" | "In Progress" | "Experiment" | "Planned";
+export type ProjectStatus = "Live" | "In Progress" | "Experiment" | "Planned" | "Client";
 
 /** How each status reads on the site. "Live" means deployed in the lab, not production. */
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
@@ -6,99 +6,76 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
   "In Progress": "In development",
   Experiment: "Experiment",
   Planned: "Planned",
+  Client: "Client site",
 };
 
 export type ProjectItem = {
-  /** Used for the case-study route: /work/<slug>. */
   slug: string;
   title: string;
-  /** One line for the card. The case study carries the detail. */
+  /** One line for the card. */
   description: string;
-  repo: string;
+  /** Left out when the repo is private. */
+  repo?: string;
+  /** Where the project is live, for websites. */
+  site?: string;
   tags: readonly string[];
   status: ProjectStatus;
-  /** Featured projects lead the grid and get a wider card. */
-  featured?: boolean;
-  /** Set once a case study exists at content/work/<slug>.mdx. */
-  hasCaseStudy?: boolean;
 };
 
-const PROJECT_LIST = [
+export const PROJECTS: readonly ProjectItem[] = [
   {
-    slug: "antunes-lab",
-    title: "antunes-lab",
+    slug: "ktrapp",
+    title: "ktrapp",
     description:
-      "My home lab for exploring platform engineering: Proxmox infrastructure managed with Terraform, two Kubernetes clusters, and practical experiments with Linux and Go.",
-    repo: "https://github.com/victor-trapp/antunes-lab",
-    tags: ["Kubernetes", "Terraform", "Proxmox", "Go", "Linux"],
+      "A terminal UI for my Proxmox and Kubernetes lab, drawn as a solar system. VMs, nodes, pods, alerts and logs on one screen, with shells, restarts and VM power controls built in.",
+    repo: "https://github.com/victor-trapp/ktrapp",
+    tags: ["Go", "Bubble Tea", "client-go", "Proxmox", "Kubernetes"],
     status: "Live",
-    featured: true,
   },
   {
-    slug: "proxmox-lab",
-    title: "proxmox-lab",
+    slug: "driving-test",
+    title: "driving-test",
     description:
-      "Nine Proxmox VMs managed with Terraform and remote state in Azure Blob Storage. This project covers provisioning new machines, importing existing infrastructure and handling resource changes safely.",
-    repo: "https://github.com/victor-trapp/antunes-lab/tree/main/proxmox-lab",
-    tags: ["Terraform", "Proxmox", "Azure", "IaC"],
+      "A self-hosted app for practising the UK car theory test: lessons, mock tests, hazard perception and road signs. It runs as a single container with SQLite on my k3s cluster.",
+    repo: "https://github.com/victor-trapp/driving-test",
+    tags: ["React", "TypeScript", "Express", "SQLite", "Docker", "k3s"],
     status: "Live",
-    hasCaseStudy: true,
   },
   {
-    slug: "trapp-os",
-    title: "trapp-os",
+    slug: "smart-trapp",
+    title: "smart-trapp",
     description:
-      "A customised Kairos image for provisioning a k3s control-plane node in my lab, with unattended installation, node configuration and custom boot and login screens.",
-    repo: "https://github.com/victor-trapp/antunes-lab/tree/main/experiments/kairos",
-    tags: ["Kairos", "k3s", "Immutable Linux", "Edge"],
-    status: "Live",
-    hasCaseStudy: true,
-  },
-  {
-    slug: "edge-status-api",
-    title: "edge-status-api",
-    description:
-      "A small Go HTTP service used to practise deploying applications to Kubernetes, including container builds, Helm packaging, health probes and resource configuration.",
-    repo: "https://github.com/victor-trapp/antunes-lab/tree/main/apps/edge-status-api",
-    tags: ["Go", "Kubernetes", "Helm", "Talos", "Docker"],
-    status: "Live",
-    hasCaseStudy: true,
-  },
-  {
-    slug: "labtui",
-    title: "labtui",
-    description:
-      "A Go terminal dashboard for viewing Proxmox VMs alongside Kubernetes nodes, pods and events, with resources needing attention shown first.",
-    repo: "https://github.com/victor-trapp/antunes-lab/tree/main/apps/labtui",
-    tags: ["Go", "Kubernetes", "Bubble Tea", "client-go"],
+      "Pulls my electricity usage and tariff rates from the Octopus Energy API, works out what I'm actually paying and shows it on a dashboard. Next step is deploying it to Kubernetes with Argo CD.",
+    repo: "https://github.com/victor-trapp/smart-trapp",
+    tags: ["Go", "htmx", "SQLite", "GitHub Actions", "Argo CD"],
     status: "In Progress",
   },
   {
-    slug: "kube-aliases",
-    title: "kube-aliases",
+    slug: "decor-cortinas",
+    title: "Decor Cortinas",
     description:
-      "A Bash experiment that maps familiar Linux service commands to Kubernetes operations, exploring where those similarities help and where they break down.",
-    repo: "https://github.com/victor-trapp/antunes-lab/tree/main/experiments",
-    tags: ["Bash", "Kubernetes", "Developer Experience"],
-    status: "Experiment",
-    hasCaseStudy: true,
+      "Website for a made-to-measure curtain manufacturer in Santa Catarina, Brazil, with enquiry and partner forms that go straight to WhatsApp.",
+    repo: "https://github.com/victor-trapp/decor-cortinas",
+    site: "https://www.decorcortinas.com",
+    tags: ["Next.js", "TypeScript", "Playwright", "Vercel"],
+    status: "Client",
   },
   {
-    slug: "budget-app",
-    title: "Budget App",
+    slug: "br-massage-therapy",
+    title: "BR Massage Therapy",
     description:
-      "A personal budget planner for tracking monthly income and expenses, with a debt-repayment simulation that prioritises higher-interest balances.",
-    repo: "https://github.com/victor-trapp",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
-    status: "In Progress",
+      "Single-page site for an independent massage therapist in West London. No database or tracking, enquiries go to WhatsApp, phone or Instagram.",
+    site: "https://brmassagetherapy.co.uk",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
+    status: "Client",
   },
-] as const satisfies readonly ProjectItem[];
-
-/** Literal union of slugs, so case-study routes can be checked at compile time. */
-export type ProjectSlug = (typeof PROJECT_LIST)[number]["slug"];
-
-/**
- * Widened on export: `as const` narrows each entry to its own exact shape, which
- * makes optional fields like `featured` unreadable across the whole list.
- */
-export const PROJECTS: readonly ProjectItem[] = PROJECT_LIST;
+  {
+    slug: "mini-coxinhas",
+    title: "Mini Coxinhas",
+    description:
+      "Menu site for a small snack shop in Santa Catarina, Brazil, with orders taken over WhatsApp from any page.",
+    repo: "https://github.com/victor-trapp/mini-coxinhas",
+    tags: ["React", "Vite", "TypeScript", "Tailwind"],
+    status: "Client",
+  },
+];

@@ -53,29 +53,3 @@ export const WebSiteJsonLd = () => (
     }}
   />
 );
-
-export const ArticleJsonLd = ({
-  title,
-  description,
-  slug,
-  tags,
-}: {
-  title: string;
-  description: string;
-  slug: string;
-  tags: readonly string[];
-}) => (
-  <JsonLd
-    data={{
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      headline: title,
-      description,
-      url: `${SITE_URL}/work/${slug}`,
-      keywords: tags.join(", "),
-      inLanguage: "en-GB",
-      author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
-      publisher: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
-    }}
-  />
-);

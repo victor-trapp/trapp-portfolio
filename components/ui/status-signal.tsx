@@ -6,6 +6,7 @@ const SIGNAL: Record<ProjectStatus, { dot: string; text: string }> = {
   "In Progress": { dot: "bg-amber-400", text: "text-amber-300" },
   Experiment: { dot: "bg-nebula", text: "text-nebula-text" },
   Planned: { dot: "bg-ink-faint", text: "text-ink-faint" },
+  Client: { dot: "bg-ion", text: "text-ion" },
 };
 
 /** Status as a transmitter light: live projects pulse, the rest hold steady. */

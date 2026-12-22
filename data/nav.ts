@@ -1,6 +1,6 @@
 export const NAV_LINKS = [
+  { title: "ktrapp", link: "/#ktrapp" },
   { title: "Projects", link: "/#projects" },
-  { title: "Write-ups", link: "/work" },
   { title: "Tools", link: "/#skills" },
-  { title: "Lab", link: "https://github.com/victor-trapp/antunes-lab" },
+  { title: "GitHub", link: "https://github.com/victor-trapp" },
 ] as const;
