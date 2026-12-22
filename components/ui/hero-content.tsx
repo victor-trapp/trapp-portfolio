@@ -4,6 +4,8 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { useIntroRevealed } from "@/lib/intro-revealed";
+
 const rise = (delay: number) => ({
   hidden: { opacity: 0, y: 22 },
   visible: {
@@ -52,10 +54,13 @@ const Portrait = ({ className }: { className?: string }) => (
 );
 
 export const HeroContent = () => {
+  // Hold the entrance until the intro opens, otherwise it plays unseen behind it.
+  const revealed = useIntroRevealed();
+
   return (
     <motion.div
       initial="hidden"
-      animate="visible"
+      animate={revealed ? "visible" : "hidden"}
       className="mx-auto flex w-full max-w-6xl flex-col px-6 lg:min-h-[calc(100svh-var(--nav-h))]"
     >
       {/* Upper zone: copy on the left, portrait anchored bottom-right. */}
