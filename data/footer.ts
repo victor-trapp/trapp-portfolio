@@ -15,9 +15,9 @@ export const FOOTER_DATA: ReadonlyArray<{
     title: "Code",
     data: [
       {
-        name: "antunes-lab",
+        name: "ktrapp",
         icon: RxGithubLogo,
-        link: "https://github.com/victor-trapp/antunes-lab",
+        link: "https://github.com/victor-trapp/ktrapp",
       },
       {
         name: "This site",

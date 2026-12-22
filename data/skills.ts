@@ -90,7 +90,7 @@ export const SKILL_GROUPS = [
   {
     title: "Web",
     blurb:
-      "Building this portfolio and a personal budget application with Next.js, TypeScript and PostgreSQL.",
+      "Building this portfolio and websites for small businesses with Next.js, TypeScript and Tailwind.",
     skills: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "React", icon: SiReact },

@@ -82,16 +82,6 @@
   }
 
   /*
-   * poimandres emits comments as #767C9DB0 — an 8-digit hex whose B0 alpha
-   * composites to #555773 over our code background, i.e. 2.85:1, under the
-   * 4.5:1 WCAG AA floor. Shiki writes colours inline, so this needs
-   * !important. #7b7ea6 keeps the hue and measures 5.12:1.
-   */
-  pre span[style*="#767C9DB0"] {
-    color: #7b7ea6 !important;
-  }
-
-  /*
    * HUD corner brackets. Four L-shaped ticks drawn as background gradients, so
    * any element can wear them without extra markup. --hud-color and
    * --hud-size tune them per use.
