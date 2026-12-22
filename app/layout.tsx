@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import type { PropsWithChildren } from "react";
 
+import { Intro } from "@/components/intro/intro";
 import { Footer } from "@/components/sections/footer";
 import { Navbar } from "@/components/sections/navbar";
 import { StarField } from "@/components/sections/star-field";
 import { PersonJsonLd, WebSiteJsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/metadata";
+import { introBootScript } from "@/lib/intro";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -40,8 +42,14 @@ export const metadata: Metadata = siteConfig;
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
-    <html lang="en" className={cn("scroll-smooth", sans.variable, display.variable, mono.variable)}>
+    // suppressHydrationWarning: the boot script sets data-intro on <html> before React hydrates.
+    <html
+      lang="en"
+      className={cn("scroll-smooth", sans.variable, display.variable, mono.variable)}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
         {/*
           Scroll-in animations render their initial state server-side, so every
           animated element arrives as opacity:0 and is only revealed by JS. If
@@ -62,6 +70,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
         <PersonJsonLd />
         <WebSiteJsonLd />
 
+        <Intro />
         <StarField />
         <Navbar />
 
